@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60 yosh — Yubiley</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:  #faf7f2;
+      --warm:   #f3ede3;
+      --gold:   #c9a84c;
+      --gold2:  #e8c97a;
+      --brown:  #7a5c2e;
+      --dark:   #3a2e1e;
+      --text:   #5a4a30;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(201,168,76,.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 90%, rgba(201,168,76,.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 48px auto;
+      background: #fff;
+      border: 1px solid rgba(201,168,76,.25);
+      box-shadow:
+        0 2px 6px rgba(122,92,46,.06),
+        0 20px 60px rgba(122,92,46,.10),
+        inset 0 0 0 8px var(--cream),
+        inset 0 0 0 9px rgba(201,168,76,.18);
+      padding: 56px 48px 48px;
+      animation: fadeUp .9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before, .card::after,
+    .corner-bl, .corner-br {
+      content: '';
+      position: absolute;
+      width: 36px; height: 36px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: .5;
+    }
+    .card::before  { top: 16px; left: 16px;  border-width: 1.5px 0 0 1.5px; }
+    .card::after   { top: 16px; right: 16px; border-width: 1.5px 1.5px 0 0; }
+    .corner-bl { bottom: 16px; left: 16px;  border-width: 0 0 1.5px 1.5px; }
+    .corner-br { bottom: 16px; right: 16px; border-width: 0 1.5px 1.5px 0; }
+
+    .stars {
+      text-align: center;
+      letter-spacing: 12px;
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: .8;
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    .age-badge {
+      text-align: center;
+      margin-bottom: 10px;
+      animation: fadeUp .9s .15s ease both;
+    }
+    .age-badge span {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 90px;
+      font-weight: 300;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--gold);
+      letter-spacing: -4px;
+      opacity: .9;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .name {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: 4px;
+      animation: fadeUp .9s .25s ease both;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      animation: fadeUp .9s .3s ease both;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .divider-icon { color: var(--gold); font-size: 14px; letter-spacing: 4px; }
+
+    .intro {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--brown);
+      line-height: 1.9;
+      margin-bottom: 28px;
+      animation: fadeUp .9s .35s ease both;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+      animation: fadeUp .9s .4s ease both;
+    }
+
+    .info-box {
+      background: var(--cream);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 4px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+    .info-box.wide { grid-column: 1 / -1; }
+
+    .info-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+    .info-value.big { font-size: 22px; }
+
+    .map-btn {
+      display: block;
+      text-align: center;
+      margin: 0 0 28px;
+      animation: fadeUp .9s .45s ease both;
+    }
+    .map-btn a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: 2px;
+      box-shadow: 0 4px 18px rgba(201,168,76,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .map-btn a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,.45);
+    }
+    .map-btn a svg { width: 14px; height: 14px; fill: #fff; }
+
+    .bottom-stars {
+      text-align: center;
+      letter-spacing: 12px;
+      font-size: 11px;
+      color: var(--gold);
+      opacity: .6;
+      animation: fadeUp .9s .5s ease both;
+    }
+
+    @media (max-width: 560px) {
+      .card { margin: 0; border-radius: 0; border-left: none; border-right: none; padding: 44px 28px 36px; }
+      .age-badge span { font-size: 72px; }
+      .name { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+
+  <div class="stars">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <div class="age-badge"><span>60</span></div>
+
+  <div class="subtitle">Yubiley</div>
+
+  <div class="name">Sulaymanov Abdimavlon<br>Abdikarimovich</div>
+
+  <div class="divider">
+    <div class="divider-icon">✦</div>
+  </div>
+
+  <div class="intro">
+    Aziz mehmon,<br>
+    bu maxsus bayram kechasi<br>
+    siz bilan birga o'tkazishdan baxtiyormiz
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="info-label">Sana</div>
+      <div class="info-value">17 iyun<br>2026 yil</div>
+    </div>
+    <div class="info-box">
+      <div class="info-label">Vaqt</div>
+      <div class="info-value big">18:00</div>
+    </div>
+    <div class="info-box wide">
+      <div class="info-label">O'tkazish joyi</div>
+      <div class="info-value">Toshkent shahri,<br>«Turkiston» to'yxonasi</div>
+    </div>
+  </div>
+
+  <div class="map-btn">
+    <a href="https://2gis.uz/tashkent/firm/70000001037760033?m=69.303302%2C41.384158%2F15.55" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      Xaritada ko'rish — 2GIS
+    </a>
+  </div>
+
+  <div class="bottom-stars">✦ &nbsp; ✦ &nbsp; ✦</div>
+</div>
+
+</body>
+</html>
